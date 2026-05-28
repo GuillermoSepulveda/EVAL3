@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 import { engine } from 'express-handlebars'
 import session from 'express-session'
-import productRouter from './routes/product.routes'
+import affiliateRouter from './routes/affiliate.routes'
 import authRouter from './routes/auth.routes'
 import { requireAuth } from './middleware/requireAuth'
 
@@ -13,7 +13,13 @@ const viewsPath = path.join(__dirname, '..', 'views')
 app.engine('hbs', engine({
   extname: '.hbs',
   defaultLayout: 'main',
-  layoutsDir: path.join(viewsPath, 'layouts')
+  layoutsDir: path.join(viewsPath, 'layouts'),
+  helpers: {
+    dateFormat: (date: Date | string) => {
+      if (!date) return ''
+      return new Date(date).toISOString().split('T')[0]
+    }
+  }
 }))
 app.set('view engine', 'hbs')
 app.set('views', viewsPath)
@@ -33,6 +39,6 @@ app.use((req, _res, next) => {
 
 app.get('/', (_req, res) => res.render('home'))
 app.use('/login', authRouter)
-app.use('/products', requireAuth, productRouter)
+app.use('/affiliates', requireAuth, affiliateRouter)
 
 export default app

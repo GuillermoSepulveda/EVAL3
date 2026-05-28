@@ -13,18 +13,17 @@ datasource db {
 }
 
 model User {
-  id        Int       @id @default(autoincrement())
-  email     String    @unique
-  password  String
-  createdAt DateTime  @default(now())
-  products  Product[]
+  id         Int         @id @default(autoincrement())
+  email      String      @unique
+  password   String
+  createdAt  DateTime    @default(now())
+  affiliates Affiliate[]
 }
 
-model Product {
-  id          Int    @id @default(autoincrement())
-  name        String
-  price       Float
-  description String
-  userId      Int
-  user        User      @relation(fields: [userId], references: [id])
+model Affiliate {
+  id               Int      @id @default(autoincrement())
+  nombre           String   @db.VarChar(255)
+  fechaNacimiento  DateTime @db.Date
+  userId           Int
+  user             User     @relation(fields: [userId], references: [id])
 }

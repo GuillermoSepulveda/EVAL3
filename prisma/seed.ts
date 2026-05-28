@@ -10,8 +10,7 @@ const prisma = new PrismaClient({ adapter })
 async function main() {
   console.log('Seeding database...')
 
-  // Limpiar datos existentes para poder ejecutar el seed múltiples veces
-  await prisma.product.deleteMany()
+  await prisma.affiliate.deleteMany()
   await prisma.user.deleteMany()
 
   const hash = await bcrypt.hash('123456', 10)
@@ -21,21 +20,21 @@ async function main() {
     prisma.user.create({ data: { email: 'bob@example.com', password: hash } }),
   ])
 
-  const products = [
-    { name: 'Pro Laptop', price: 999990, description: 'High-performance laptop with 32GB RAM and 1TB SSD.', userId: users[0].id },
-    { name: 'Wireless Mouse', price: 29990, description: 'Ergonomic wireless mouse with adjustable DPI.', userId: users[0].id },
-    { name: 'Mechanical Keyboard', price: 79990, description: 'Mechanical keyboard with blue switches and RGB.', userId: users[0].id },
-    { name: 'Monitor 27" 4K', price: 349990, description: '27-inch 4K UHD monitor with HDR support.', userId: users[1].id },
-    { name: 'USB-C Hub', price: 45990, description: '7-in-1 USB-C hub with HDMI, SD card and USB 3.0.', userId: users[1].id },
-    { name: 'Webcam HD', price: 59990, description: '1080p webcam with built-in microphone and privacy shutter.', userId: users[0].id },
-    { name: 'Noise Canceling Headphones', price: 149990, description: 'Over-ear Bluetooth headphones with active noise cancellation.', userId: users[1].id },
-    { name: 'Desk Lamp LED', price: 39990, description: 'Adjustable LED desk lamp with 5 brightness levels.', userId: users[0].id },
+  const affiliates = [
+    { nombre: 'Juan Pérez',      fechaNacimiento: new Date('1990-03-15'), userId: users[0].id },
+    { nombre: 'María González',  fechaNacimiento: new Date('1985-07-22'), userId: users[0].id },
+    { nombre: 'Carlos López',    fechaNacimiento: new Date('1992-11-08'), userId: users[0].id },
+    { nombre: 'Ana Martínez',    fechaNacimiento: new Date('1988-01-30'), userId: users[1].id },
+    { nombre: 'Pedro Ramírez',   fechaNacimiento: new Date('1995-06-14'), userId: users[1].id },
+    { nombre: 'Lucía Torres',    fechaNacimiento: new Date('1993-09-03'), userId: users[0].id },
+    { nombre: 'Diego Herrera',   fechaNacimiento: new Date('1987-04-19'), userId: users[1].id },
+    { nombre: 'Sofía Vargas',    fechaNacimiento: new Date('1996-12-25'), userId: users[0].id },
   ]
 
-  await prisma.product.createMany({ data: products })
+  await prisma.affiliate.createMany({ data: affiliates })
 
-  const count = await prisma.product.count()
-  console.log(`Inserted ${count} products.`)
+  const count = await prisma.affiliate.count()
+  console.log(`Inserted ${count} affiliates.`)
 }
 
 main()

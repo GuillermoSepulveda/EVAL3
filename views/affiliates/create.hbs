@@ -1,0 +1,24 @@
+<div class="container mt-4">
+  <a href="/affiliates" class="btn btn-outline-secondary btn-sm mb-3">← Volver al listado</a>
+
+  <h1 class="mb-4">Nuevo Afiliado</h1>
+
+  <form action="/affiliates" method="POST" class="card card-body">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" class="form-control{{#if errors.nombre}} is-invalid{{/if}}" value="{{values.nombre}}">
+      {{#if errors.nombre}}
+        <div class="invalid-feedback">{{errors.nombre}}</div>
+      {{/if}}
+    </div>
+    <div class="mb-3">
+      <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento:</label>
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control{{#if errors.fechaNacimiento}} is-invalid{{/if}}" value="{{values.fechaNacimiento}}">
+      {{#if errors.fechaNacimiento}}
+        <div class="invalid-feedback">{{errors.fechaNacimiento}}</div>
+      {{/if}}
+    </div>
+    <button type="submit" class="btn btn-primary">Crear Afiliado</button>
+  </form>
+</div>
+

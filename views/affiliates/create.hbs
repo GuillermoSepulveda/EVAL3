@@ -3,7 +3,7 @@
 
   <h1 class="mb-4">Nuevo Afiliado</h1>
 
-  <form action="/affiliates" method="POST" class="card card-body">
+  <form action="/affiliates" method="POST" class="card card-body w-25 mx-auto">
     <div class="mb-3">
       <label for="nombre" class="form-label">Nombre:</label>
       <input type="text" id="nombre" name="nombre" class="form-control{{#if errors.nombre}} is-invalid{{/if}}" value="{{values.nombre}}">

@@ -46,6 +46,7 @@ export const editAction = async (req: Request, res: Response) => {
     return res.render('products/edit', {
       product,
       errors: formatZodErrors(result.error),
+      values: req.body,
     })
   }
   try {

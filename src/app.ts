@@ -17,7 +17,18 @@ app.engine('hbs', engine({
   helpers: {
     dateFormat: (date: Date | string) => {
       if (!date) return ''
-      return new Date(date).toISOString().split('T')[0]
+      const parsedDate = new Date(date)
+      if (Number.isNaN(parsedDate.getTime())) return ''
+      const day = String(parsedDate.getDate()).padStart(2, '0')
+      const month = String(parsedDate.getMonth() + 1).padStart(2, '0')
+      const year = parsedDate.getFullYear()
+      return `${day}/${month}/${year}`
+    },
+    dateInput: (date: Date | string) => {
+      if (!date) return ''
+      const parsedDate = new Date(date)
+      if (Number.isNaN(parsedDate.getTime())) return ''
+      return parsedDate.toISOString().split('T')[0]
     }
   }
 }))

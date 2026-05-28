@@ -13,7 +13,7 @@
     </div>
     <div class="mb-3">
       <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento:</label>
-      <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control{{#if errors.fechaNacimiento}} is-invalid{{/if}}" value="{{#if values}}{{values.fechaNacimiento}}{{else}}{{dateFormat affiliate.fechaNacimiento}}{{/if}}">
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="form-control{{#if errors.fechaNacimiento}} is-invalid{{/if}}" value="{{#if values}}{{values.fechaNacimiento}}{{else}}{{dateInput affiliate.fechaNacimiento}}{{/if}}">
       {{#if errors.fechaNacimiento}}
         <div class="invalid-feedback">{{errors.fechaNacimiento}}</div>
       {{/if}}

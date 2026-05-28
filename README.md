@@ -57,7 +57,7 @@ yarn install
 cp .env.example .env
 
 # 4. Tener PostgreSQL corriendo en localhost:5432
-#    y crear la base de datos products_db
+#    y crear la base de datos app_db
 
 # 5. Generar el cliente de Prisma y crear las tablas
 npx prisma db push

@@ -59,7 +59,7 @@ export const registerAction = async (req: Request, res: Response) => {
   const hash = await bcrypt.hash(password, 10)
   const user = await UserModel.create({ email, password: hash })
   req.session.userId = user.id
-  res.redirect('/affiliates')
+  res.redirect('/login')
 }
 
 export const logout = (req: Request, res: Response) => {

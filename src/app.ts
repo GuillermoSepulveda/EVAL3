@@ -6,38 +6,17 @@ import affiliateRouter from './routes/affiliate.routes'
 import authRouter from './routes/auth.routes'
 import { requireAuth } from './middleware/requireAuth'
 import * as AffiliateController from "./controllers/affiliate.controller";
+import { handlebarsHelpers } from './utils/helpers'
 
 const app = express()
 
 const viewsPath = path.join(__dirname, '..', 'views')
 
-const parseDatePartsUTC = (date: Date | string) => {
-  const parsedDate = new Date(date)
-  if (Number.isNaN(parsedDate.getTime())) return null
-  const day = String(parsedDate.getUTCDate()).padStart(2, '0')
-  const month = String(parsedDate.getUTCMonth() + 1).padStart(2, '0')
-  const year = String(parsedDate.getUTCFullYear())
-  return { day, month, year }
-}
-
 app.engine('hbs', engine({
   extname: '.hbs',
   defaultLayout: 'main',
   layoutsDir: path.join(viewsPath, 'layouts'),
-  helpers: {
-    dateFormat: (date: Date | string) => {
-      if (!date) return ''
-      const parts = parseDatePartsUTC(date)
-      if (!parts) return ''
-      return `${parts.day}/${parts.month}/${parts.year}`
-    },
-    dateInput: (date: Date | string) => {
-      if (!date) return ''
-      const parts = parseDatePartsUTC(date)
-      if (!parts) return ''
-      return `${parts.year}-${parts.month}-${parts.day}`
-    }
-  }
+  helpers: handlebarsHelpers
 }))
 app.set('view engine', 'hbs')
 app.set('views', viewsPath)

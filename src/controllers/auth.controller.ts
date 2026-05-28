@@ -29,7 +29,7 @@ export const loginAction = async (req: Request, res: Response) => {
   }
 
   req.session.userId = user.id
-  res.redirect('/products')
+  res.redirect('/affiliates')
 }
 
 export const registerForm = (_req: Request, res: Response) => {

@@ -37,7 +37,7 @@ app.use((req, _res, next) => {
   next()
 })
 
-app.get('/', (_req, res) => res.render('home'))
+app.get('/', requireAuth, (_req, res) => res.render('home'))
 app.use('/login', authRouter)
 app.use('/affiliates', requireAuth, affiliateRouter)
 
